@@ -66,10 +66,17 @@ proportional to their aspect ratios, which makes every height in the row identic
 `--row-h` tunes how tall rows land; `.rows::after` soaks up the slack so the final row
 doesn't stretch.
 
-## Before deploying
+## Deploying
 
-- Set `SITE` in `tools/build_pages.py` to the real domain (canonical URLs, sitemap, OG tags).
-- Set `GITHUB` in the same file to your GitHub profile URL.
-- Optional: the photo site's typeface is Adobe Fonts **Colby**, which an Adobe Portfolio
-  subscription licenses. Add the Adobe Fonts `<link>` to `tools/templates/base.html` and
-  put `colby,` in front of `Figtree` in `assets/css/site.css` to use the real thing.
+Hosted on GitHub Pages from the `dannygeeeze.github.io` repo, which serves at
+<https://dannygeeeze.github.io>. Pages publishes the repo root of `main` — there is no
+CI step, so pushing is deploying. `.nojekyll` stops Pages from running the content
+through Jekyll.
+
+If you add a custom domain later, update `SITE` in `tools/build_pages.py` (it drives
+canonical URLs, the sitemap and link previews), rerun `python3 tools/build_pages.py`,
+and add a `CNAME` file at the repo root.
+
+Optional: the photo site's typeface is Adobe Fonts **Colby**, which an Adobe Portfolio
+subscription licenses. Add the Adobe Fonts `<link>` to `tools/templates/base.html` and
+put `colby,` in front of `Figtree` in `assets/css/site.css` to use the real thing.
