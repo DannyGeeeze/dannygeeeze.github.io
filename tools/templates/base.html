@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{site}}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap masthead">
+  <a class="wordmark" href="{{root}}">Daniel Goldberg</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="{{root}}photos/"{{nav_photos}}>Photos</a>
+    <a href="{{root}}projects/"{{nav_projects}}>Projects</a>
+    <a href="{{root}}resume/"{{nav_resume}}>Résumé</a>
+    <a href="{{root}}contact/"{{nav_contact}}>Contact</a>
+    <a href="https://www.instagram.com/dannygeeeze/" rel="me noopener" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/in/daniel-goldberg-2668673ab" rel="me noopener" target="_blank">LinkedIn</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap {{main_class}}">
+{{content}}
+</main>
+
+<footer class="wrap foot">
+  <span>&copy; {{year}} Daniel Goldberg</span>
+  <span class="spacer"></span>
+  <a href="{{root}}photos/">Photos</a>
+  <a href="https://www.instagram.com/dannygeeeze/" rel="me noopener" target="_blank">Instagram</a>
+  <a href="https://www.linkedin.com/in/daniel-goldberg-2668673ab" rel="me noopener" target="_blank">LinkedIn</a>
+  <a href="mailto:{{email}}">Email</a>
+</footer>
+{{scripts}}
+</body>
+</html>

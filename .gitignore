@@ -1,0 +1,6 @@
+.DS_Store
+
+# Build inputs, all regenerable. img/ is committed, so the site itself never
+# depends on these being present.
+tools/_cache/
+tools/_cdn/

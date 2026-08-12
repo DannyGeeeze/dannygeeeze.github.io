@@ -1,0 +1,401 @@
+/* danielgoldberg.com
+   ------------------------------------------------------------------
+   Restraint borrowed from andybons.com; the gallery format carried
+   over from danielgoldbergphoto.com. No framework, no build step. */
+
+/* ---- tokens ---------------------------------------------------- */
+
+:root {
+  --bg:        #fbfaf9;
+  --bg-sunk:   #f2f0ed;
+  --ink:       #17161a;
+  --ink-muted: #6b6a72;
+  --ink-faint: #97959d;
+  --rule:      #e4e1dc;
+  --shadow:    0 1px 2px rgb(23 22 26 / 6%), 0 8px 24px rgb(23 22 26 / 6%);
+
+  --measure: 34rem;   /* prose column */
+  --page:    76rem;   /* widest content */
+  --gutter:  clamp(1.25rem, 4vw, 3rem);
+
+  --step:  0.94rem;   /* nav, captions — small caps-ish UI text */
+  --lede:  clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
+  --title: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #111013;
+    --bg-sunk:   #1a181d;
+    --ink:       #ecebe9;
+    --ink-muted: #9c99a3;
+    --ink-faint: #6f6d77;
+    --rule:      #292730;
+    --shadow:    0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 40%);
+  }
+}
+
+/* ---- reset ----------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Daniel's Adobe Portfolio subscription licenses Colby, the face the photo site
+     uses. To switch: add the Adobe Fonts <link> to each page's <head> and put
+     colby, in front of Figtree above. */
+  font-size: 1rem;
+  line-height: 1.6;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Every <img> carries width/height attributes so the browser can reserve space before
+   the file arrives. Those attributes are presentational hints that set CSS height
+   outright, which would beat any aspect-ratio we set later — so neutralise the height
+   here and let each component decide. */
+img { max-width: 100%; display: block; height: auto; }
+
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.22em; }
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+
+/* Small letterspaced caps — the photo site's voice for labels and nav. */
+.caps {
+  font-size: var(--step);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 500;
+}
+
+/* ---- shell ----------------------------------------------------- */
+
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Text pages keep the outer wrap so their left edge lines up with the wordmark
+   above, and cap the children instead — narrowing the wrap itself would re-centre
+   the column and knock it out of alignment with the masthead. */
+.wrap--prose > * { max-width: var(--measure); }
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--bg); color: var(--ink);
+  padding: 0.6rem 1rem; z-index: 100;
+}
+.skip:focus { left: var(--gutter); top: 0.6rem; }
+
+/* ---- header ---------------------------------------------------- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem clamp(1rem, 3vw, 2.25rem);
+  padding-block: 1.75rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.wordmark {
+  font-size: var(--step);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.nav { display: flex; flex-wrap: wrap; gap: 0.4rem clamp(0.9rem, 2.4vw, 1.6rem); }
+
+.nav a {
+  font-size: var(--step);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color 120ms ease;
+}
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); }
+
+/* Outbound links sit a shade back, with a mark that says they leave the site. */
+.nav a[rel~="me"] { color: var(--ink-faint); }
+.nav a[rel~="me"]::after { content: "↗"; margin-left: 0.28em; font-size: 0.85em; letter-spacing: 0; }
+
+@media (max-width: 40rem) {
+  .masthead { justify-content: center; text-align: center; }
+  .wordmark { margin-right: 0; width: 100%; }
+  .nav { justify-content: center; }
+}
+
+/* ---- footer ---------------------------------------------------- */
+
+.foot {
+  margin-top: clamp(4rem, 10vw, 7rem);
+  padding-block: 1.75rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  color: var(--ink-faint);
+  font-size: 0.86rem;
+}
+.foot a { color: var(--ink-muted); text-decoration: none; }
+.foot a:hover { color: var(--ink); }
+.foot .spacer { margin-left: auto; }
+
+/* ---- home ------------------------------------------------------ */
+
+.hero { max-width: var(--measure); }
+.hero h1 { font-size: var(--title); margin-bottom: 1rem; letter-spacing: -0.02em; }
+.hero p { font-size: var(--lede); color: var(--ink-muted); margin: 0 0 1rem; text-wrap: pretty; }
+.hero p strong { color: var(--ink); font-weight: 500; }
+
+.hero-links { list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.hero-links li { margin-block: 0.35rem; }
+.hero-links a {
+  font-size: var(--lede);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 120ms ease;
+}
+.hero-links a:hover { border-color: currentColor; }
+.hero-links .out { color: var(--ink-muted); }
+.hero-links .out::after { content: " ↗"; font-size: 0.8em; }
+
+/* A strip of recent frames — the part andybons.com would never do. */
+.strip {
+  margin-top: clamp(3rem, 8vw, 5rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9rem, 1fr);
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-bottom: 0.75rem;
+}
+.strip img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  scroll-snap-align: start;
+  background: var(--bg-sunk);
+}
+.strip a { display: block; min-width: 0; }
+
+/* ---- collection grid (the /work equivalent) --------------------- */
+
+.covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cover a { text-decoration: none; display: block; }
+.cover img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--bg-sunk);
+  transition: opacity 160ms ease;
+}
+.cover a:hover img { opacity: 0.82; }
+/* Kept as one text run rather than flex columns, so a long place name wraps with its
+   year following it instead of stranding the year up on the first line. */
+.cover figcaption { margin-top: 0.7rem; text-wrap: pretty; }
+.cover .place { color: var(--ink); }
+.cover .year { color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-left: 0.6rem; }
+
+/* ---- justified rows -------------------------------------------- */
+/*
+   Each frame carries its own aspect ratio in --a, baked in at build time so nothing
+   has to be measured after load. Give every frame a flex-basis AND a flex-grow of
+   --a and the widths in a row come out proportional to their aspect ratios — which
+   means width / aspect, the height, is identical across the row. --row-h sets
+   roughly how tall those rows land.
+*/
+
+.rows {
+  --row-h: 26rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --row-h drives flex-basis, so it decides how many frames survive the wrap; the
+   height a row actually lands on is then (row width / sum of its aspect ratios).
+   Most of Daniel's work is 4:5 portrait, and content caps at 1120px, so 16.5rem packs
+   five portraits per row at ~275px tall with enough slack that a scrollbar appearing
+   doesn't kick one onto the next row. Above 64rem the content stops widening, so
+   there is nothing further to tune. */
+@media (min-width: 40rem) { .rows { --row-h: 17rem; } }
+@media (min-width: 64rem) { .rows { --row-h: 16.5rem; } }
+
+.shot {
+  flex: var(--a) 1 calc(var(--a) * var(--row-h));
+  aspect-ratio: var(--a);
+  min-width: 0;
+  display: block;
+  background: var(--bg-sunk);
+  cursor: zoom-in;
+  border: 0;
+  padding: 0;
+}
+.shot img {
+  width: 100%;
+  height: 100%;   /* .shot has a definite height from its aspect-ratio */
+  object-fit: cover;
+  transition: opacity 160ms ease;
+}
+.shot:hover img { opacity: 0.86; }
+
+/* Without this the final row stretches its few frames across the full width. The
+   ::after soaks up the leftover space so they keep their natural row height. */
+.rows::after {
+  content: "";
+  flex-grow: 1e6;
+  min-width: 0;
+}
+
+/* ---- gallery page heading -------------------------------------- */
+
+.gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+}
+.gallery-head h1 { font-size: var(--title); letter-spacing: -0.02em; }
+.gallery-head .year { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.gallery-head .count { color: var(--ink-faint); margin-left: auto; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.pager a { text-decoration: none; color: var(--ink-muted); }
+.pager a:hover { color: var(--ink); }
+
+/* ---- prose pages ----------------------------------------------- */
+
+.page-title { font-size: var(--title); letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+.prose p { color: var(--ink-muted); margin: 0 0 1.1rem; text-wrap: pretty; }
+.prose a { color: var(--ink); }
+.prose ul { color: var(--ink-muted); padding-left: 1.1rem; }
+.prose li { margin-block: 0.3rem; }
+
+.note {
+  border-left: 2px solid var(--rule);
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-faint);
+  margin: 2rem 0;
+}
+
+.contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+/* Wide enough that INSTAGRAM, the longest label, does not shove its value out of
+   line with the others. */
+.contact-list .label { color: var(--ink-faint); flex: 0 0 7rem; }
+.contact-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.contact-list a:hover { border-color: currentColor; }
+
+/* ---- lightbox --------------------------------------------------- */
+
+.lightbox {
+  --lb-bar: 4rem;
+  --lb-pad: clamp(0.75rem, 2vw, 2rem);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  border: 0;
+  padding: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  display: none;
+}
+.lightbox[open] { display: grid; grid-template-rows: 1fr auto; }
+.lightbox::backdrop { background: var(--bg); }
+
+.lightbox-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: var(--lb-pad);
+}
+
+/* A percentage max-height here would resolve against an indefinite containing block
+   and silently compute to none, letting tall photos push straight through the bar.
+   Measuring off the viewport instead is definite in every case. */
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: calc(100vh - var(--lb-bar) - 2 * var(--lb-pad));
+  max-height: calc(100dvh - var(--lb-bar) - 2 * var(--lb-pad));
+  width: auto; height: auto;
+  object-fit: contain;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--lb-bar);
+  padding-inline: var(--lb-pad);
+  color: var(--ink-faint);
+  font-size: var(--step);
+}
+.lightbox-bar .counter { font-variant-numeric: tabular-nums; }
+.lightbox-bar .spacer { margin-left: auto; }
+
+.lb-btn {
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font: inherit;
+  line-height: 1;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.lb-btn:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-muted); }
+.lb-btn:disabled { opacity: 0.35; cursor: default; }
+
+body.lb-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
