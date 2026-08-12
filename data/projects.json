@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "name": "To-Do",
+    "blurb": "A to-do list you reorder by dragging a handle — built on pointer events, so it works with a finger as well as a mouse, and reorderable from the keyboard too. Plain HTML, CSS and JavaScript: no framework, no build step, no dependencies. Saves to local storage, works offline, and installs to a phone home screen like a native app.",
+    "url": "https://dannygeeeze.github.io/Grocery-list-app/",
+    "url_label": "Try it",
+    "repo": "https://github.com/dannygeeeze/Grocery-list-app",
+    "year": 2026
+  },
+  {
+    "name": "WHS Biology Notes",
+    "blurb": "A study site for Wellesley High School biology — class resources, unit notes, and semester final reviews, with a search index built over the whole set.",
+    "year": 2026,
+    "note": "private repository"
+  },
+  {
+    "name": "This website",
+    "blurb": "The site you're on. Static HTML, CSS and JavaScript with no framework and no build step to serve it. The photo galleries lay out as justified rows in pure CSS — each frame carries its aspect ratio, so rows come out flush without any layout JavaScript.",
+    "url": "https://dannygeeeze.github.io",
+    "url_label": "You're here",
+    "repo": "https://github.com/dannygeeeze/dannygeeeze.github.io",
+    "year": 2026
+  }
+]

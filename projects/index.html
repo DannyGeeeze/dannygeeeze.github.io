@@ -35,14 +35,30 @@
 </header>
 
 <main id="main" class="wrap wrap--prose">
+<!-- Entries come from data/projects.json — edit that, then run
+     python3 tools/build_pages.py. Fields: name, blurb, and optional url, url_label,
+     repo, year, note. -->
 <h1 class="page-title">Projects</h1>
 
-<div class="prose">
-  <!-- To fill this page in: add entries to data/projects.json (each takes
-       name, blurb, and optional url, repo, year), then run
-       python3 tools/build_pages.py -->
-  <p>Nothing published here yet — this is where code and side projects will live.</p>
-  <p>Everything I've pushed publicly is on <a href="https://github.com/dannygeeeze" rel="me noopener" target="_blank">GitHub</a>.</p>
+<div class="cv">
+    <article class="cv-entry">
+      <h3>To-Do</h3>
+      <span class="cv-meta">2026</span>
+      <p>A to-do list you reorder by dragging a handle — built on pointer events, so it works with a finger as well as a mouse, and reorderable from the keyboard too. Plain HTML, CSS and JavaScript: no framework, no build step, no dependencies. Saves to local storage, works offline, and installs to a phone home screen like a native app.</p>
+      <p class="project-links"><a href="https://dannygeeeze.github.io/Grocery-list-app/" rel="noopener" target="_blank">Try it ↗</a> · <a href="https://github.com/dannygeeeze/Grocery-list-app" rel="noopener" target="_blank">Source ↗</a></p>
+    </article>
+    <article class="cv-entry">
+      <h3>WHS Biology Notes</h3>
+      <span class="cv-meta">2026</span>
+      <p>A study site for Wellesley High School biology — class resources, unit notes, and semester final reviews, with a search index built over the whole set.</p>
+      <p class="project-links"><span class="muted">private repository</span></p>
+    </article>
+    <article class="cv-entry">
+      <h3>This website</h3>
+      <span class="cv-meta">2026</span>
+      <p>The site you&#x27;re on. Static HTML, CSS and JavaScript with no framework and no build step to serve it. The photo galleries lay out as justified rows in pure CSS — each frame carries its aspect ratio, so rows come out flush without any layout JavaScript.</p>
+      <p class="project-links"><a href="https://dannygeeeze.github.io" rel="noopener" target="_blank">You&#x27;re here ↗</a> · <a href="https://github.com/dannygeeeze/dannygeeeze.github.io" rel="noopener" target="_blank">Source ↗</a></p>
+    </article>
 </div>
 
 </main>

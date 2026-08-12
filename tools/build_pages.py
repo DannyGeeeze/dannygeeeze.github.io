@@ -173,17 +173,29 @@ def build_projects():
     else:
         items = []
         for p in projects:
-            name = html.escape(p["name"])
-            head = '<a href="%s" rel="noopener" target="_blank">%s</a>' % (
-                html.escape(p["url"]), name) if p.get("url") else name
-            bits = [b for b in (
-                html.escape(p.get("blurb", "")),
-                '<a href="%s" rel="noopener" target="_blank">Source</a>' % html.escape(p["repo"])
-                if p.get("repo") else "",
-            ) if b]
-            year = ' <span class="year">%s</span>' % p["year"] if p.get("year") else ""
-            items.append("    <li><strong>%s</strong>%s — %s</li>" % (head, year, " · ".join(bits)))
-        body = "  <ul>\n%s\n  </ul>" % "\n".join(items)
+            links = []
+            if p.get("url"):
+                links.append('<a href="%s" rel="noopener" target="_blank">%s ↗</a>'
+                             % (html.escape(p["url"]), html.escape(p.get("url_label", "Live"))))
+            if p.get("repo"):
+                links.append('<a href="%s" rel="noopener" target="_blank">Source ↗</a>'
+                             % html.escape(p["repo"]))
+            # A repo Daniel keeps private has no link worth offering — say so rather than
+            # sending visitors to a 404.
+            if not links and p.get("note"):
+                links.append('<span class="muted">%s</span>' % html.escape(p["note"]))
+
+            items.append(
+                '    <article class="cv-entry">\n'
+                "      <h3>%s</h3>\n"
+                '      <span class="cv-meta">%s</span>\n'
+                "      <p>%s</p>\n"
+                '      <p class="project-links">%s</p>\n'
+                "    </article>"
+                % (html.escape(p["name"]), p.get("year", ""),
+                   html.escape(p.get("blurb", "")), " · ".join(links))
+            )
+        body = "\n".join(items)
 
     return page(
         "projects/index.html",
