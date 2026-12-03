@@ -18,10 +18,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "tools", "templates")
 
-SITE = "https://dannygeeeze.github.io"     # canonical origin; update if a domain is added
-EMAIL = "danielgoldberg937@gmail.com"
-GITHUB = "https://github.com/dannygeeeze"
-STRIP_SIZE = 8                             # frames in the home-page strip
+# Site config lives in data/site.json — canonical origin, contact address, GitHub
+# profile — so none of it is hardcoded here. Edit that file, not this one.
+_CFG = json.load(open(os.path.join(ROOT, "data", "site.json")))
+SITE = _CFG["site"].rstrip("/")
+EMAIL = _CFG["email"]
+GITHUB = _CFG["github"]
 
 GRID_W, FULL_W = 900, 1600
 
@@ -45,7 +47,8 @@ def write(rel_path, markup):
     return rel_path
 
 
-def page(out_rel, *, title, description, content, current="", main_class="", scripts=""):
+def page(out_rel, *, title, description, content, current="", main_class="",
+         scripts="", bare=False):
     """Wrap page content in the shared shell. `out_rel` drives both the canonical URL
     and the ../ depth, so pages work over file:// and under any subdirectory."""
     depth = out_rel.count("/")
@@ -58,10 +61,15 @@ def page(out_rel, *, title, description, content, current="", main_class="", scr
 
     # content and scripts are substituted into the shell *after* its own {{root}} has
     # already been consumed, so resolve their tokens up front.
+    # A bare page carries its own navigation, so the shared chrome is left out.
+    head = "" if bare else fill(tpl("_masthead.html"), root=root, **nav)
+    foot = "" if bare else fill(tpl("_footer.html"), root=root, email=EMAIL,
+                                year=datetime.date.today().year)
+
     markup = fill(
         tpl("base.html"),
         title=title, description=description, canonical=url, site=SITE,
-        root=root,
+        root=root, masthead=head, footer=foot,
         content=fill(content, root=root, email=EMAIL),
         scripts=fill(scripts, root=root),
         main_class=main_class, email=EMAIL,
@@ -78,20 +86,15 @@ def alt_text(collection, photo):
 
 
 def build_home(data):
-    """One frame from each of the first few collections, cropped to 3:4."""
-    picks = [(c, c["photos"][0]) for c in data["collections"]][:STRIP_SIZE]
-    strip = "\n".join(
-        '  <a href="{{root}}photos/%s/" aria-label="%s"><img src="{{root}}img/photos/%s/%02d-w%d.webp"'
-        ' width="%d" height="%d" alt="" loading="lazy" decoding="async"></a>'
-        % (c["slug"], html.escape(c["title"]), c["slug"], p["n"], GRID_W,
-           p["grid_w"], p["grid_h"])
-        for c, p in picks
-    )
+    """Just a way in: a name and the places you can go. No masthead, no footer —
+    the list is the navigation."""
     return page(
         "index.html",
         title="Daniel Goldberg",
         description="Photographer. Cities, light, and the people moving through them.",
-        content=fill(tpl("home.html"), strip=strip),
+        content=tpl("home.html"),
+        main_class="menu-shell",
+        bare=True,
     )
 
 

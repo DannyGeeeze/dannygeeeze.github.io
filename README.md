@@ -5,6 +5,13 @@ CSS, JS and images are the whole site; drop the folder on any host and it works.
 
 ## Editing
 
+**Site config** — canonical URL, contact address, GitHub profile — lives in
+`data/site.json`. Nothing is hardcoded in the build scripts.
+
+**The home page** is a bare menu: no masthead, no footer, just the name and the list of
+destinations. It is built from `tools/templates/home.html` with `bare=True`, which
+blanks the shared chrome in `tools/templates/_masthead.html` and `_footer.html`.
+
 **Page copy** lives in `tools/templates/*.html` as plain HTML fragments. Edit one, then:
 
 ```bash
@@ -73,7 +80,7 @@ Hosted on GitHub Pages from the `dannygeeeze.github.io` repo, which serves at
 CI step, so pushing is deploying. `.nojekyll` stops Pages from running the content
 through Jekyll.
 
-If you add a custom domain later, update `SITE` in `tools/build_pages.py` (it drives
+If you add a custom domain later, update `site` in `data/site.json` (it drives
 canonical URLs, the sitemap and link previews), rerun `python3 tools/build_pages.py`,
 and add a `CNAME` file at the repo root.
 

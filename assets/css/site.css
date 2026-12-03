@@ -158,45 +158,44 @@ h1, h2, h3 { font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin
 .foot a:hover { color: var(--ink); }
 .foot .spacer { margin-left: auto; }
 
-/* ---- home ------------------------------------------------------ */
+/* ---- home: a bare menu ------------------------------------------ */
+/*
+   The landing page is gone. index.html now ships without the masthead or footer,
+   so this list is the whole page and the only navigation it has.
+*/
 
-.hero { max-width: var(--measure); }
-.hero h1 { font-size: var(--title); margin-bottom: 1rem; letter-spacing: -0.02em; }
-.hero p { font-size: var(--lede); color: var(--ink-muted); margin: 0 0 1rem; text-wrap: pretty; }
-.hero p strong { color: var(--ink); font-weight: 500; }
-
-.hero-links { list-style: none; margin: 1.75rem 0 0; padding: 0; }
-.hero-links li { margin-block: 0.35rem; }
-.hero-links a {
-  font-size: var(--lede);
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-  transition: border-color 120ms ease;
-}
-.hero-links a:hover { border-color: currentColor; }
-.hero-links .out { color: var(--ink-muted); }
-.hero-links .out::after { content: " ↗"; font-size: 0.8em; }
-
-/* A strip of recent frames — the part andybons.com would never do. */
-.strip {
-  margin-top: clamp(3rem, 8vw, 5rem);
+.menu-shell {
+  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(9rem, 1fr);
-  gap: 6px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  padding-bottom: 0.75rem;
+  align-content: center;
+  padding-block: 4rem;
 }
-.strip img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  scroll-snap-align: start;
-  background: var(--bg-sunk);
+
+.menu-name {
+  font-size: var(--step);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  margin: 0 0 1.75rem;
+  color: var(--ink);
 }
-.strip a { display: block; min-width: 0; }
+
+.menu-links { list-style: none; margin: 0; padding: 0; }
+.menu-links li { margin-block: 0.5rem; }
+
+.menu-links a {
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.menu-links a:hover { border-color: currentColor; }
+
+.menu-links .out { color: var(--ink-muted); }
+.menu-links .out::after { content: " ↗"; font-size: 0.75em; }
+.menu-links .out:hover { color: var(--ink); }
 
 /* ---- collection grid (the /work equivalent) --------------------- */
 
