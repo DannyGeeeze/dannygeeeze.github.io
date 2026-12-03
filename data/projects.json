@@ -1,7 +1,13 @@
 [
   {
+    "name": "micrograd-digits",
+    "blurb": "A handwritten-digit classifier written from scratch, following Andrej Karpathy's micrograd series. A scalar autograd engine — addition, multiplication, powers and tanh, each carrying its own derivative — builds a graph that a topological sort walks backward to propagate gradients. On top of it sits a small multilayer perceptron trained on MNIST, downsampled to 14×14. No ML framework does the maths: it is plain Python, and scikit-learn only fetches the dataset.",
+    "repo": "https://github.com/dannygeeeze/micrograd-digits",
+    "year": 2026
+  },
+  {
     "name": "This website",
-    "blurb": "The site you're on. Static HTML, CSS and JavaScript with no framework and no build step to serve it. The photo galleries lay out as justified rows in pure CSS \u2014 each frame carries its aspect ratio, so rows come out flush without any layout JavaScript.",
+    "blurb": "The site you're on. Static HTML, CSS and JavaScript with no framework and no build step to serve it. The photo galleries lay out as justified rows in pure CSS — each frame carries its aspect ratio, so rows come out flush without any layout JavaScript.",
     "url": "https://dannygeeeze.github.io",
     "url_label": "You're here",
     "repo": "https://github.com/dannygeeeze/dannygeeeze.github.io",
